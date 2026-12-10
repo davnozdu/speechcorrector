@@ -1,5 +1,7 @@
 # speechcorrector
 
+[![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-EA4AAA?logo=github&logoColor=white)](https://github.com/sponsors/davnozdu)
+
 Лёгкая локальная ONNX-модель для постобработки русской диктовки после ASR (например, **GigaAM v3** в [LLM-dict](https://github.com/davnozdu/LLM-dict)).
 
 Основана на [`ai-forever/sage-fredt5-distilled-95m`](https://huggingface.co/ai-forever/sage-fredt5-distilled-95m) (95M параметров), дообучена на коротких русских отрывках и современных фразах диктовки, экспортирована в **ONNX** (веса трансформера INT8, выходной `lm_head` в FP32).
@@ -43,3 +45,13 @@ uv pip install --python .venv/bin/python onnxruntime tokenizers numpy
 
 ## Лицензия
 Базовая модель `ai-forever/sage-fredt5-distilled-95m` распространяется под лицензией MIT. Скрипты в этом репозитории также распространяются под лицензией MIT.
+
+## Поддержать проект
+
+Проект делается один, в свободное время и бесплатно. Если он сэкономил вам время —
+можно отблагодарить:
+
+- **GitHub Sponsors**: https://github.com/sponsors/davnozdu — разово или ежемесячно
+- **PayPal**: https://paypal.me/davnozdu
+
+[![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-EA4AAA?logo=github&logoColor=white)](https://github.com/sponsors/davnozdu)
