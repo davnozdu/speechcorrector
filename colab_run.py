@@ -91,7 +91,10 @@ def main() -> int:
     threading.Thread(target=heartbeat, args=(stop,), daemon=True).start()
     try:
         say(f"ветка {branch}, аргументы пайплайна: {pipe_args}")
-        stream(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"])
+        try:
+            stream(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"])
+        except OSError:
+            say("nvidia-smi не найден: похоже, сессия без GPU (нужен --gpu L4, A100 или T4)")
         if os.path.isdir(CODE_DIR):
             shutil.rmtree(CODE_DIR)
         rc = stream(["git", "clone", "--depth", "1", "--branch", branch, REPO_URL, CODE_DIR])
